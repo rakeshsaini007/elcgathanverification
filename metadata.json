@@ -1,0 +1,6 @@
+{
+  "name": "ELC School Registration Portal",
+  "description": "UDISE-based Electoral Literacy Club (ELC) verification and Reference ID submission portal connected to Govt_School and Private_School Google Sheets via Google Apps Script.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
