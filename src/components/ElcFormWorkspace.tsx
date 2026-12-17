@@ -556,7 +556,6 @@ export function ElcFormWorkspace({ resetSignal, onOpenSetup }: ElcFormWorkspaceP
                     setSubmitStatus('idle');
                     setSubmitMessage('');
                   }}
-                  placeholder={`e.g. ${REFERENCE_ID_EXAMPLE}`}
                   className={`w-full h-12 px-3.5 font-mono tabular-nums text-sm bg-white border rounded-xl focus:outline-none focus:ring-2 ${
                     normalizedRefId.length === 0
                       ? 'border-indigo-200 text-slate-900 focus:ring-indigo-600 focus:border-indigo-600'
@@ -566,16 +565,9 @@ export function ElcFormWorkspace({ resetSignal, onOpenSetup }: ElcFormWorkspaceP
                   }`}
                 />
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                  <span className="text-slate-500">
-                    Format:{' '}
-                    <span className="font-mono font-medium text-slate-700">
-                      {REFERENCE_ID_EXAMPLE}
-                    </span>
-                  </span>
-
-                  {normalizedRefId.length > 0 &&
-                    (!isRefIdValid ? (
+                {normalizedRefId.length > 0 && (
+                  <div className="flex items-center justify-end text-xs">
+                    {!isRefIdValid ? (
                       <span className="inline-flex items-center gap-1 text-red-700 font-medium">
                         <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Must match {REFERENCE_ID_EXAMPLE}</span>
@@ -597,8 +589,9 @@ export function ElcFormWorkspace({ resetSignal, onOpenSetup }: ElcFormWorkspaceP
                           {refUniqueStatus === 'unique' ? 'Valid & unique ID' : 'Valid format'}
                         </span>
                       </span>
-                    ))}
-                </div>
+                    )}
+                  </div>
+                )}
 
                 {refUniqueStatus === 'duplicate' && refDuplicateMessage && (
                   <div
